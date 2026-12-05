@@ -7,6 +7,7 @@ C# öğrenirken her hafta küçük bir oyun mekaniği yazıyorum. Her klasör te
 | # | Oyun | Mekanik | Öğrenilenler |
 |---|---|---|---|
 | 01 | [Zar Savaşı](01-zar-savasi/Program.cs) | Sıra tabanlı dövüş, zar, basit yapay zekâ | Sınıf ve özellikler, enum, `Random`, döngüler, `switch`, metotlar |
+| 02 | [Hazine Avı](02-hazine-avi/Program.cs) | Izgarada hareket, sis (keşfedilmemiş kareler), sıcak-soğuk ipucu | İki boyutlu dizi, `struct`, `Console.ReadKey` ve `ConsoleKey`, `Console.Clear`, null olabilen tuple |
 
 Yeni mekanikler haftalık olarak eklenir.
 
@@ -37,6 +38,19 @@ dotnet run --project 01-zar-savasi -- --otomatik
 - **Kritik:** Tek zar at. 5 ya da 6 gelirse zarın 3 katı hasar, yoksa ıska.
 
 Bilgisayar canı azalınca savunmaya geçer, senin canın orta seviyedeyken kritik vuruş dener.
+
+## 02 · Hazine Avı
+
+```bash
+dotnet run --project 02-hazine-avi
+```
+
+10x10'luk haritanın tamamı sisle kaplı (`?`). Sol üst köşeden başlarsın; **W/A/S/D** ya da **ok tuşlarıyla** yürürsün, **Q** çıkar.
+
+- Haritada gizli bir hazine (`H`) ve 12 tuzak (`X`) var. Hazine başlangıca en az 8 adım uzakta.
+- Her adımda hazineye ne kadar yakın olduğunu söyleyen bir ipucu alırsın: **soğuk, ılık, sıcak, çok sıcak**.
+- Bir tuzağa ilk kez bastığında bir can kaybedersin. 3 canın ve 40 hamlen var.
+- Kaybedersen harita açılır ve hazinenin yeri görünür.
 
 ---
 
