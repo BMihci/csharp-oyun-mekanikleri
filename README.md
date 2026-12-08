@@ -8,6 +8,7 @@ C# öğrenirken her hafta küçük bir oyun mekaniği yazıyorum. Her klasör te
 |---|---|---|---|
 | 01 | [Zar Savaşı](01-zar-savasi/Program.cs) | Sıra tabanlı dövüş, zar, basit yapay zekâ | Sınıf ve özellikler, enum, `Random`, döngüler, `switch`, metotlar |
 | 02 | [Hazine Avı](02-hazine-avi/Program.cs) | Izgarada hareket, sis (keşfedilmemiş kareler), sıcak-soğuk ipucu | İki boyutlu dizi, `struct`, `Console.ReadKey` ve `ConsoleKey`, `Console.Clear`, null olabilen tuple |
+| 03 | [Yılan](03-yilan/Program.cs) | Gerçek zamanlı oyun döngüsü, uzayan gövde, hızlanma | Oyun döngüsü, `Queue<T>`, `HashSet<T>`, `record struct`, `Console.KeyAvailable`, `SetCursorPosition` |
 
 Yeni mekanikler haftalık olarak eklenir.
 
@@ -51,6 +52,19 @@ dotnet run --project 02-hazine-avi
 - Her adımda hazineye ne kadar yakın olduğunu söyleyen bir ipucu alırsın: **soğuk, ılık, sıcak, çok sıcak**.
 - Bir tuzağa ilk kez bastığında bir can kaybedersin. 3 canın ve 40 hamlen var.
 - Kaybedersen harita açılır ve hazinenin yeri görünür.
+
+## 03 · Yılan
+
+```bash
+dotnet run --project 03-yilan
+```
+
+Klasik yılan oyunu. **W/A/S/D** ya da **ok tuşlarıyla** yön verirsin, **Q** çıkar.
+
+- Yem (`*`) yedikçe yılan bir kare uzar ve oyun biraz hızlanır.
+- Duvara ya da kendi gövdene çarparsan oyun biter.
+- Oyun, tuşa basmasan da akmaya devam eder: her turda bekleyen tuşlar okunur, yılan bir kare ilerler, ekran yeniden çizilir ve kısa bir süre beklenir. Bu döngü, gerçek zamanlı oyunların temelidir.
+- Gerçek bir terminal penceresi ister (PowerShell, komut istemi ya da VS Code terminali).
 
 ---
 
