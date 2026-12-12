@@ -9,6 +9,7 @@ C# öğrenirken her hafta küçük bir oyun mekaniği yazıyorum. Her klasör te
 | 01 | [Zar Savaşı](01-zar-savasi/Program.cs) | Sıra tabanlı dövüş, zar, basit yapay zekâ | Sınıf ve özellikler, enum, `Random`, döngüler, `switch`, metotlar |
 | 02 | [Hazine Avı](02-hazine-avi/Program.cs) | Izgarada hareket, sis (keşfedilmemiş kareler), sıcak-soğuk ipucu | İki boyutlu dizi, `struct`, `Console.ReadKey` ve `ConsoleKey`, `Console.Clear`, null olabilen tuple |
 | 03 | [Yılan](03-yilan/Program.cs) | Gerçek zamanlı oyun döngüsü, uzayan gövde, hızlanma | Oyun döngüsü, `Queue<T>`, `HashSet<T>`, `record struct`, `Console.KeyAvailable`, `SetCursorPosition` |
+| 04 | [Kelime Avı](04-kelime-avi/Program.cs) | Türkçe adam asmaca, harf ve kelime tahmini | `string` ve `char` işlemleri, `CultureInfo` ile Türkçe büyük harf, `List<T>`, `HashSet<char>`, `StringBuilder` |
 
 Yeni mekanikler haftalık olarak eklenir.
 
@@ -65,6 +66,19 @@ Klasik yılan oyunu. **W/A/S/D** ya da **ok tuşlarıyla** yön verirsin, **Q** 
 - Duvara ya da kendi gövdene çarparsan oyun biter.
 - Oyun, tuşa basmasan da akmaya devam eder: her turda bekleyen tuşlar okunur, yılan bir kare ilerler, ekran yeniden çizilir ve kısa bir süre beklenir. Bu döngü, gerçek zamanlı oyunların temelidir.
 - Gerçek bir terminal penceresi ister (PowerShell, komut istemi ya da VS Code terminali).
+
+## 04 · Kelime Avı
+
+```bash
+dotnet run --project 04-kelime-avi
+```
+
+Kahve ve kafe temalı Türkçe adam asmaca. Gizli kelime `_ _ _ _ _` biçiminde görünür; her seferinde bir harf yazarsın.
+
+- 7 yanlış hakkın var; doğru harfler kelimedeki yerlerinde açılır.
+- Kelimeyi bildiğini düşünüyorsan tamamını yazabilirsin; yanlışsa bir hakkın gider.
+- Aynı harfi ikinci kez denersen hakkın gitmez, uyarı alırsın.
+- Türkçe harfler doğru çalışır: küçük "i" yazınca "İ", "ı" yazınca "I" olarak değerlendirilir (`CultureInfo("tr-TR")`).
 
 ---
 
